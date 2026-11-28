@@ -45,37 +45,58 @@
 [aria-current="step"] > .tracking-node { box-shadow: inset 0 0 0 4px white; outline: 2px solid #405535; outline-offset: 1px; }
 .tracking-name { margin-top: .6rem; font: 650 .875rem/1.4 var(--font-body); }
 .order-timeline-label { font-size: .77rem; margin: .15rem 0 0; }
+.access-launcher, .access-panel {
+  --access-header: var(--olive-800);
+  --access-header-text: var(--footer-text);
+  --access-surface: color-mix(in srgb, var(--olive-100) 32%, white);
+  --access-tile: white;
+  --access-selected: var(--olive-100);
+  --access-accent: var(--olive-600);
+}
+[data-theme='Shadow Dark Mode'] :is(.access-launcher, .access-panel) {
+  --access-header: var(--footer-bg);
+  --access-header-text: var(--hero-text);
+  --access-surface: var(--olive-100);
+  --access-tile: color-mix(in srgb, var(--olive-100), var(--footer-bg));
+  --access-selected: var(--olive-200);
+  --access-accent: var(--hero-text);
+}
 .access-launcher, .access-panel button { font-family: var(--font-body); cursor: pointer; }
 .access-launcher {
   position: fixed; z-index: 80; left: max(.75rem, env(safe-area-inset-left)); bottom: max(1rem, env(safe-area-inset-bottom));
-  display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50%;
-  background: #263622; color: white; box-shadow: 0 3px 12px #15220e40;
+  display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid var(--access-header-text); border-radius: 50%;
+  background: var(--access-header); color: var(--access-header-text); box-shadow: 0 3px 12px #0004;
 }
 .access-launcher .store-icon { width: 27px; height: 27px; stroke-width: 2; }
-.access-launcher:focus-visible, .access-panel button:focus-visible { outline: 3px solid #3174a2; outline-offset: 3px; }
+.access-launcher:focus-visible, .access-panel button:focus-visible { outline: 3px solid var(--access-accent); outline-offset: 3px; }
 .access-backdrop.modal-backdrop { z-index: 50000; align-items: end; justify-content: start; padding: max(12px, env(safe-area-inset-bottom)) 12px; }
 .access-panel.modal-card {
   width: min(420px,100%); max-height: min(82dvh, 690px); margin: 0;
-  padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #a6af9f;
-  background: #fafbf6; color: #253020; border-radius: 20px;
+  padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--olive-500);
+  background: var(--access-surface); color: var(--olive-900); border-radius: 20px;
 }
-.access-panel > header { display: flex; align-items: center; gap: .65rem; color: #fff; background: #283821; padding: .85rem 1.15rem; }
+.access-panel > header { display: flex; align-items: center; gap: .65rem; color: var(--access-header-text); background: var(--access-header); padding: .85rem 1.15rem; }
 .access-panel .store-icon { width: 21px; height: 21px; flex: none; }
 .access-panel h2 { margin: 0; font: 600 1.65rem/1.2 var(--font-heading); color: inherit; }
-.access-panel .access-close { margin-left: auto; height: 44px; width: 44px; display: grid; place-items: center; color: white; background: transparent; border: 1px solid #ffffff80; border-radius: 50%; }
+.access-panel .access-close { margin-left: auto; height: 44px; width: 44px; display: grid; place-items: center; color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); border-radius: 50%; }
+.access-panel .access-close:focus-visible { outline-color: currentColor; }
 .access-body { padding: 1rem 1.15rem; display: grid; gap: 1.25rem; }
 .access-body h3 { margin: 0 0 .6rem; font: 650 1rem/1.4 var(--font-body); }
 .access-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
 .access-grid button {
   display: grid; gap: .45rem; align-content: center; justify-items: start; position: relative;
-  min-height: 70px; text-align: left; padding: .7rem; color: #2e3d28; border: 1px solid #b2bdab;
-  background: white; border-radius: 10px; font-size: .875rem;
+  min-height: 70px; text-align: left; padding: .7rem; color: var(--olive-800);
+  border: 1px solid var(--olive-500); background: var(--access-tile); border-radius: 10px; font-size: .875rem;
 }
-.access-grid button[aria-pressed="true"] { border: 2px solid #49633b; background: #e9f0e4; }
+.access-grid button > span { color: inherit; }
+.access-grid button[aria-pressed="true"] { border: 2px solid var(--access-accent); background: var(--access-selected); }
 .access-grid .access-check { position: absolute; top: .5rem; right: .5rem; width: 15px; height: 15px; }
 .access-reset { background: transparent; border: 0; display: flex; align-items: center; gap: .5rem; justify-self: start; min-height: 44px; color: inherit; }
 .access-reset:disabled { opacity: .5; cursor: default; }
 .access-body .speech-controls { margin: 0; }
+.access-body .speech-controls .button { border-color: var(--olive-500); }
+.access-body .speech-controls .button:enabled:hover { background: var(--access-selected); box-shadow: none; }
+.access-body :is(.speech-status, .speech-fallback) { color: var(--olive-700); }
 .access-body .speech-title { display: none; }
 html[data-access-links] a[href] { text-decoration: underline !important; text-underline-offset: .18em; }
 html[data-access-focus] :focus-visible { outline: 3px solid #0069b4 !important; outline-offset: 3px !important; box-shadow: 0 0 0 6px white !important; }
@@ -89,6 +110,7 @@ html[data-access-contrast] body :is(.app-shell,.admin-shell,.page,header,nav,foo
 html[data-access-contrast] body :is(h1,h2,h3,h4,p,label,strong,small,span,li,th,td,.section-subtitle,.tag) { color: white !important; }
 html[data-access-contrast] a[href] { color: #fff09b !important; text-decoration: underline; }
 html[data-access-contrast] button[aria-pressed="true"], html[data-access-contrast] .tracking-node { outline: 2px solid #ffe55a; }
+html[data-access-contrast] :is(.access-launcher, .access-panel button):focus-visible { outline-color: #ffe55a; }
 html[data-access-contrast] .tracking-node { background: #111; }
 html[data-access-contrast] .is-complete .tracking-node { background: #566316; }
 @media (max-width: 900px) {
